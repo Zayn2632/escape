@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Escape Penang 🌴</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Century Gothic;
+      text-align: center;
+      background: linear-gradient(to right, #a1ffce, #faffd1);
+    }
+
+    .card {
+      background: white;
+      width: 80%;
+      max-width: 600px;
+      margin: 80px auto;
+      padding: 25px;
+      border-radius: 20px;
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+
+    h1 {
+      color: #2c786c;
+    }
+
+    button {
+      padding: 10px 20px;
+      border: none;
+      border-radius: 20px;
+      background: #2c786c;
+      color: white;
+      cursor: pointer;
+      margin-top: 15px;
+    }
+
+    button:hover {
+      transform: scale(1.05);
+    }
+
+    #message {
+      display: none;
+      margin-top: 20px;
+      color: #444;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="card">
+
+  <h1>🌴 Escape Penang Trip 🌴</h1>
+
+  <p>To: Kaktin & Family 💖</p>
+
+
+  <p>Enjoy your trip together ✨</p>
+
+  <button onclick="showMsg()">Click for Message 💌</button>
+
+  <div id="message">
+    <h3>💖 Special Message 💖</h3>
+    <p>
+      Gudluckkk for this escape trip 🌴<br>
+      Hope everyone enjoy, eat good food 🍜<br>
+      and create sweet memories together 📸✨<br><br>
+
+    </p>
+  </div>
+
+</div>
+
+<script>
+
+setInterval(createWave, 300);
+
+function createWave() {
+  const wave = document.createElement("div");
+  wave.innerHTML = "🌊";
+
+  wave.style.position = "fixed";
+  wave.style.top = "-20px";
+  wave.style.left = Math.random() * window.innerWidth + "px";
+  wave.style.fontSize = (Math.random() * 15 + 20) + "px";
+  wave.style.opacity = Math.random();
+  wave.style.pointerEvents = "none";
+  wave.style.zIndex = "1";
+
+  document.body.appendChild(wave);
+
+  let fall = setInterval(() => {
+    wave.style.top = wave.offsetTop + 3 + "px";
+
+    if (wave.offsetTop > window.innerHeight) {
+      clearInterval(fall);
+      wave.remove();
+    }
+  }, 30);
+}
+
+function showMsg() {
+  document.getElementById("message").style.display = "block";
+}
+</script>
+
+</body>
+</html>
